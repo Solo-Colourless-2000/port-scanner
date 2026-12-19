@@ -12,13 +12,26 @@ ${0##*/} \
 }
 
 # Reject the command when no arguments are provided.
-if[ "$#" -eq 0]; then
+if [ "$#" -eq 0 ]; then
   echo "Error: Target hosts must be specified"
   usage
   exit 1
 fi
 
-if[$1 = "-h"]; then
+# Show usage information when the -h option is specified.
+if [ "$1" = "-h" ]; then
   usage
   exit 0
 fi
+
+# Get today's date for the results directory name.
+today="$(date +%Y%m%d)"
+
+# Create the results directory if it does not exist.
+if [ ! -d "./results/${today}" ]; then
+  mkdir -p "./results/${today}"
+fi
+
+# Get the timestamp for result file names.
+now="$(date +%Y%m%d_%H%M%S)"
+
