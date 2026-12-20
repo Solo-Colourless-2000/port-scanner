@@ -67,3 +67,23 @@ fi
 # Get the timestamp for result file names.
 now="$(date +%Y%m%d_%H%M%S)"
 
+# Process each target host or network.
+while IFS= read -r h; do
+# Skip empty lines.
+  if [ -z "$h" ]; then
+    continue
+  fi
+  
+  # Replace slashes with underscores for result file names.
+  host_name="$(printf '%s' "$h" | tr '/' '_')"
+  printf '%s\n' "$host_name"
+
+  # Construct the XML and text output paths.
+  xml_file="./results/${today}/${host_name}_syn_ping_${now}.xml"
+  txt_file="./results/${today}/${host_name}_syn_ping_${now}.txt"
+
+  # Display the planned Nmap command without executing it.
+  printf '%s\n' "Planned command: sudo nmap ${timing_template} ${exclude_option} -v -n -p- -PS22,80,443 -sS --host-timeout 30m -oX ${xml_file} -oN ${txt_file} $h"
+done <<EOF
+$hosts
+EOF
