@@ -43,3 +43,26 @@ fi
 
 timing_template="$1"
 
+case "$timing_template" in
+  -T[0-5])
+    :
+    ;;
+  *)
+    echo "Error: Invalid timing template"
+    usage
+    exit 1
+    ;;
+esac
+
+hosts="$(cat '$2')"
+echo "Target: '$hosts'"
+
+if [ "$#" -eq 3 ]; then
+  exclude_hosts="$(cat '$3')"
+  echo "Exclude Hosts: '{$exclude_hosts}'"
+  
+  exclude_option="--exclude '${exclude_hosts}'"
+else
+  exclude_hosts=""
+  exclude_option=""
+fi
