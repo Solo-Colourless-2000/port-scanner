@@ -69,7 +69,7 @@ now="$(date +%Y%m%d_%H%M%S)"
 
 # Process each target host or network.
 while IFS= read -r h; do
-# Skip empty lines.
+  # Skip empty lines.
   if [ -z "$h" ]; then
     continue
   fi
