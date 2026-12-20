@@ -35,3 +35,11 @@ fi
 # Get the timestamp for result file names.
 now="$(date +%Y%m%d_%H%M%S)"
 
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+  echo "Error: Specify two or three arguments"
+  usage
+  exit 1
+fi
+
+timing_template="$1"
+
