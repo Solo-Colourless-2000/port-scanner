@@ -87,3 +87,5 @@ while IFS= read -r h; do
 done <<EOF
 $hosts
 EOF
+
+
