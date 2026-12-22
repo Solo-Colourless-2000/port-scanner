@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap">
+  <host>
+    <status state="up"/>
+    <address addr="192.0.2.10" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="10001">
+        <state state="open"/>
+        <service name="demo-a"/>
+      </port>
+      <port protocol="tcp" portid="10002">
+        <state state="open"/>
+        <service name="demo-b"/>
+      </port>
+      <port protocol="tcp" portid="10003">
+        <state state="closed"/>
+        <service name="demo-c"/>
+      </port>
+    </ports>
+  </host>
+</nmaprun>

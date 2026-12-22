@@ -1,5 +1,6 @@
 require 'nmap/xml'
 require 'optparse'
+require 'csv'
 
 # Set the default output file name.
 output_file = "portscan-result.csv"
@@ -31,3 +32,44 @@ nmap_file = ARGV[0]
 puts "[+] parse xml file:
 #{nmap_file}
 -----------------------------------------------------"
+
+# Collect host and port information from the XML file.
+rows = []
+
+Nmap::XML.open(nmap_file) do |xml|
+  xml.each_host do |host|
+    if host.status.to_s == "up"
+      ports = []
+
+      host.each_port do |port|
+        
+        if port.state.to_s == "open"
+          number = port.number
+          service = port.service
+          
+          ports << "#{number}(#{service})"
+        end
+      end
+
+      if !ports.empty?
+        row1 = host.ip.to_s
+        row2 = ports.join(", ")
+        rows << [row1, row2]
+      end
+    end
+  end
+end
+
+# Display the collected rows for verification.
+p rows
+
+# Write the collected rows to the CSV file.
+CSV.open(output_file, "w") do |csv|
+  rows.each do |row|
+    csv << row
+  end
+end
+
+# Display the output file path.
+puts "-----------------------------------------------------
+[+] Output: #{output_file}"
