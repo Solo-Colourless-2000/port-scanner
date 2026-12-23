@@ -8,6 +8,6 @@ CREATE TABLE lab_events (
 -- Insert sample event records.
 INSERT INTO lab_events (id, event_type, details)
 VALUES
-  (1, 'startup', 'Service started')
-  (2, 'shutdown', 'Service stopped')
+  (1, 'startup', 'Service started'),
+  (2, 'shutdown', 'Service stopped'),
   (3, 'maintenance', 'Maintenance completed');
