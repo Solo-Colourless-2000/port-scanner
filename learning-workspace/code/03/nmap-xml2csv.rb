@@ -1,6 +1,7 @@
 require 'nmap/xml'
 require 'optparse'
 require 'csv'
+require 'nokogiri'
 
 # Set the default output file name.
 output_file = "portscan-result.csv"
@@ -27,6 +28,29 @@ if ARGV.length != 1
 end
 
 nmap_file = ARGV[0]
+
+# Validate the input file.
+if !File.file?(nmap_file)
+  abort "Error: Input is not a regular file."
+end
+
+if File.zero?(nmap_file)
+  abort "Error: Input file is empty."
+end
+
+
+# Check that the XML is well-formed.
+begin
+  input_file = File.read(nmap_file)
+  Nokogiri::XML(input_file) do |config|
+    config.strict.nonet
+  end
+rescue Nokogiri::XML::SyntaxError => e
+  abort "Error: #{e.message}"
+rescue SystemCallError => e
+  abort "Error: #{e.message}"
+end
+
 
 # Display the XML file to be parsed.
 puts "[+] parse xml file:

@@ -88,7 +88,7 @@ while IFS= read -r h; do
   # Initialize the positional parameters.
   set -- "$timing_template"
 
-  #Check whether excluded hosts are specified.
+  # Check whether excluded hosts are specified.
   if [ -n "$exclude_hosts" ]; then
     set -- "$@" "$exclude_hosts"
   fi
