@@ -1,0 +1,14 @@
+# Restrict SSH access to local public key authentication.
+
+Port 22
+ListenAddress 127.0.0.1
+
+PermitRootLogin no
+
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+
+AllowUsers labuser
+DisableForwarding yes
